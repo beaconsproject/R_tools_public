@@ -116,11 +116,12 @@ test_that("reserve_seeds returns one row per conservation area", {
   expect_true(all(r$Areatarget == 1e9))
 })
 
-test_that("reserve_seeds returns integer Areatarget, like seeds", {
+test_that("reserve_seeds returns numeric Areatarget, like seeds", {
   cas <- dissolve_catchments_from_table(catchments_sample, builder_table_sample, "network",
                                         dissolve_list = c("PB_0001"))
   r <- reserve_seeds(catchments_sample, cas, "network", areatarget_value = 1e9)
-  expect_type(r$Areatarget, "integer")
+  expect_type(r$Areatarget, "double")
+  expect_true(all(r$Areatarget == 1e9))
 })
 
 test_that("reserve_seeds errors on invalid joinType", {

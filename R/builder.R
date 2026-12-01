@@ -93,6 +93,9 @@ builder <- function(catchments_sf, data_source = c("catchment", "Reserve"), seed
                     order2 = "ORDER2", order3 = "ORDER3", stream_length = "STRMLEN", intactness = "intact", isolated = "Isolated",
                     unique_identifier = "PB", handler_summary = FALSE, summary_intactness_props = '""', summary_area_target_props = '""'
 ){
+  old_opts <- options(scipen = 999)
+  on.exit(options(old_opts), add = TRUE)
+  
   data_source <- match.arg(data_source)
 
   # builder path
@@ -129,7 +132,6 @@ builder <- function(catchments_sf, data_source = c("catchment", "Reserve"), seed
   message("checking seeds table")
   
   if(data_source == "catchment"){
-    seeds <- make_all_integer(seeds)
     missing_cols <- check_colnames(seeds, c("CATCHNUM", "Areatarget"))
   }else{ # Reserve
     missing_cols <- check_colnames(seeds, c(reserve_name, "Areatarget", "CATCHNUM"))

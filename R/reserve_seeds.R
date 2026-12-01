@@ -50,7 +50,7 @@ reserve_seeds <- function (catchments_sf, conservation_areas_sf, conservation_ar
   
   out_tab <- tibble::tibble(
     !!conservation_areas_id := conservation_areas_sf[[conservation_areas_id]],
-    Areatarget = if (!is.null(areatarget_value)) as.integer(areatarget_value), # integer, same as seeds(); NULL drops the column
+    Areatarget = if (!is.null(areatarget_value)) ceiling(as.numeric(areatarget_value)), # integer, same as seeds(); NULL drops the column
     CATCHNUM = sapply(catch_join, function(idx) paste(catchments_sf$CATCHNUM[idx], collapse = ","))
   )
   

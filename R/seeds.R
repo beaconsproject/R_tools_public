@@ -137,11 +137,11 @@ seeds <- function(catchments_sf, filter_polygon = NULL, areatarget_value = NULL,
   # AREA TARGET
   if(areatarget_method == "single_value"){
 
-    filtered_catchments$Areatarget <- as.integer(areatarget_value)
+    filtered_catchments$Areatarget <- ceiling(as.numeric(areatarget_value))
 
   } else if(areatarget_method == "column"){
 
-    filtered_catchments$Areatarget <- as.integer(filtered_catchments[[areatarget_col]])
+    filtered_catchments$Areatarget <- ceiling(as.numeric(filtered_catchments[[areatarget_col]]))
 
   } else if(areatarget_method == "polygon"){
 
@@ -159,7 +159,7 @@ seeds <- function(catchments_sf, filter_polygon = NULL, areatarget_value = NULL,
     
     filtered_catchments <- suppressWarnings(filtered_catchments %>%
       sf::st_join(areatarget_polygon, left = FALSE, largest = TRUE) %>% # inner join, assign catchnum area target to polygon value with largest overlap
-      dplyr::mutate(Areatarget = as.integer(ceiling(.[[areatarget_polygon_col]]))) # round up to next m2
+      dplyr::mutate(Areatarget = ceiling(as.numeric(.[[areatarget_polygon_col]]))) # round up to next m2
     )
 
   } else{
